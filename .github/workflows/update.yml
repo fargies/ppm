@@ -60,3 +60,27 @@ jobs:
           commit_message: 'chore: rust crates update'
           title: 'Update Rust Crates'
           body: 'Update Rust Crates.'
+
+  update-npm:
+    name: update | npm
+    runs-on: ubuntu-latest
+    steps:
+      - name: setup | checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ secrets.UPDATE_TOKEN }}
+      - name: setup | Node.js
+        uses: actions/setup-node@v7
+      - name: test | update
+        run: |
+          cd website
+          npx npm-check-updates -u
+      - name: create | pull-request
+        uses: ./.github/actions/pull_request
+        with:
+          token: ${{ secrets.UPDATE_TOKEN }}
+          branch: pr-website-up
+          base: master
+          commit_message: 'chore: node.js packages update'
+          title: 'Update NPM Packages'
+          body: 'Update NPM Packages.'
