@@ -1,0 +1,78 @@
+name: Create pull-request
+author: Sylvain Fargier <fargier.sylvain@gmail.com>
+inputs:
+  token:
+    description: Github token to create PR
+    required: true
+  branch:
+    description: branch to push changes
+    required: true
+  base:
+    description: base branch
+    default: master
+    required: false
+  commit_message:
+    description: 'commit message'
+    default: 'file changes'
+  title:
+    description: 'pull-request title'
+    default: 'automatic-update changes'
+  body:
+    description: 'pull-request body'
+    default: 'automatic-update changes'
+runs:
+  using: 'composite'
+  steps:
+    - name: test | changes
+      id: check_changes
+      shell: bash
+      run: |
+        if [[ -n "$(git diff --exit-code)" ]]; then
+          echo "Changes detected."
+          echo "has_changes=true" >> $GITHUB_OUTPUT
+        else
+          echo "No changes detected."
+          echo "has_changes=false" >> $GITHUB_OUTPUT
+        fi
+    - name: commit | changes
+      shell: bash
+      if: steps.check_changes.outputs.has_changes == 'true'
+
+      run: |
+        # configure user
+        git config --global user.name "${{ github.actor }}"
+        git config --global user.email "${{ github.actor }}@users.noreply.github.com"
+
+        # stage any file changes to be committed
+        git add .
+
+        # make commit with staged changes
+        git commit -m '${{ inputs.commit_message }}'
+
+        # push the commit back up to source GitHub repository
+        git push -f origin HEAD:${{ inputs.branch }}
+    - name: create | pull request
+      shell: bash
+      if: steps.check_changes.outputs.has_changes == 'true'
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+      run: |
+        pr_number=$(gh pr list \
+          --head "${{ inputs.branch }}" \
+          --base "${{ inputs.base }}" \
+          --state open \
+          --json number \
+          --jq '.[0].number')
+
+        if [[ -z "$pr_number" ]]; then
+          gh pr create \
+            --base "${{ inputs.base }}" \
+            --head "${{ inputs.branch }}" \
+            --title "${{ inputs.title }}" \
+            --body "${{ inputs.body }}"
+        else
+          echo "PR #$pr_number already exists; the branch push updated it."
+        fi
+branding:
+  icon: 'download'
+  color: 'gray-dark'
