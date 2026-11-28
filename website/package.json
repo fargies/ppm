@@ -8,7 +8,7 @@
     "preview": "rspress preview"
   },
   "devDependencies": {
-    "@types/node": "^18.11.17",
-    "rspress": "^1.47.0"
+    "@types/node": "^26.6.11",
+    "rspress": "^1.47.2"
   }
 }
