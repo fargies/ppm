@@ -49,7 +49,7 @@ fn is_logfile_suffix(s: &str) -> bool {
         && b[11] == b'T'
         && b[14] == b':'
         && b[17] == b':'
-        && b[20] == b'+'
+        && (b[20] == b'+' || b[20] == b'-')
         && b[23] == b':'
         && b[26..] == *b".log"
         && [
@@ -132,6 +132,7 @@ impl LogFile {
                     .filter_map(|e| {
                         e.ok()
                             .filter(|e| {
+                                tracing::warn!("considering {e:?}");
                                 e.file_name()
                                     .to_str()
                                     .is_some_and(|name| self.is_match(name))
@@ -286,5 +287,11 @@ mod tests {
         assert!(logfile2.metadata().unwrap().len() > 2);
 
         Ok(())
+    }
+
+    #[test]
+    fn logfile_suffix() {
+        /* negative TZ was rejected */
+        assert!(is_logfile_suffix("-2026-12-11T17:31:52-04:00.log"));
     }
 }
