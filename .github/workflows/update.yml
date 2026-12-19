@@ -33,7 +33,7 @@ jobs:
           token: ${{ secrets.UPDATE_TOKEN }}
           branch: pr-actions-up
           base: master
-          commit_message: 'chore: rust crates update'
+          commit_message: 'chore: github-actions update'
           title: 'Update GitHub Actions'
           body: 'Update GitHub Action references.'
 
