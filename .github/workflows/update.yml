@@ -50,7 +50,9 @@ jobs:
       - name: setup | install cargo-edit
         run: cargo install cargo-edit
       - name: test | update
-        run: cargo upgrade -i
+        run: |
+          cargo update
+          cargo upgrade -i --recursive true
       - name: create | pull-request
         uses: ./.github/actions/pull_request
         with:
