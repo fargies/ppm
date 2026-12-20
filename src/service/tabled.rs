@@ -21,10 +21,10 @@
  ** Author: Sylvain Fargier <fargier.sylvain@gmail.com>
  */
 
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use super::{Info, Status};
-use crate::utils::{IS_OUT_COLORED, serializers::tabled::TDisplay};
+use crate::utils::{IS_OUT_COLORED, monotonic::Instant, serializers::tabled::TDisplay};
 use colored::Colorize;
 
 pub fn info_status_str(status: &Status) -> String {

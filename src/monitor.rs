@@ -27,7 +27,7 @@ use serde::{Deserialize, Serialize};
 use std::{
     process::Stdio,
     sync::{Arc, Mutex},
-    time::{Duration, Instant},
+    time::Duration,
 };
 
 use crate::{
@@ -39,6 +39,7 @@ use crate::{
     utils::{
         self, OptionBoxTrait,
         libc::{getpgid, getpid, gettid, setsid, waitpid},
+        monotonic::Instant,
         serializers::{human, instant::RefTimePoint},
         signal::{SIGALRM, SIGCHLD, SIGHUP, SIGINT, SIGTERM, Signal, SignalSet, Timer},
     },

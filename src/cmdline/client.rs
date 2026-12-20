@@ -30,7 +30,7 @@ use std::{
     net::{TcpStream, ToSocketAddrs},
     ops::{Deref, DerefMut},
     path::PathBuf,
-    time::{Duration, Instant},
+    time::Duration,
 };
 use tabled::{
     Table, Tabled,
@@ -46,7 +46,7 @@ use crate::{
     api::{Action, ActionResult},
     monitor::scheduler::SchedulerEvent,
     service::{self, ServiceId},
-    utils::{self, IS_OUT_COLORED, serializers::tabled::TDisplay},
+    utils::{self, IS_OUT_COLORED, monotonic::Instant, serializers::tabled::TDisplay},
 };
 
 mod fileset;
