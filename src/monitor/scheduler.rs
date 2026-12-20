@@ -317,7 +317,7 @@ mod tests {
 
     #[test]
     fn reschedule() -> Result<()> {
-        let timestamp = Scheduler::now() - Duration::from_mins(1);
+        let timestamp = Scheduler::now() + Duration::from_mins(1);
         let event = SchedulerEvent::ServiceSchedule {
             id: 0,
             /* introduce a time drift */
@@ -333,7 +333,7 @@ mod tests {
 
         sched.refresh();
 
-        match sched.iter().next() {
+        match SchedulerIterator(&sched, Instant::now() + Duration::from_mins(1)).next() {
             Some(
                 scheduled @ SchedulerEvent::ServiceSchedule {
                     id,
