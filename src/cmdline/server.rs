@@ -32,7 +32,7 @@ use std::{
         Arc, LazyLock,
         atomic::{AtomicBool, AtomicUsize, Ordering},
     },
-    time::{Duration, Instant},
+    time::Duration,
 };
 
 use crate::{
@@ -42,7 +42,7 @@ use crate::{
         scheduler::SchedulerEvent,
     },
     service::{Command, Service, ServiceId},
-    utils::{InnerRef, find_ppm_tool, wrap_map_iterator},
+    utils::{InnerRef, find_ppm_tool, monotonic::Instant, wrap_map_iterator},
 };
 
 use crate::api::{Action, ActionResult, Reply, Request, RequestId};

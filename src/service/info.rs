@@ -23,13 +23,14 @@
 
 use crate::utils::serializers::{self, tabled::TDisplay};
 use serde::{Deserialize, Serialize};
-use std::time::{Duration, Instant};
+use std::time::Duration;
 use tabled::{Tabled, derive::display};
 
 use super::{
     Status,
     tabled::{info_duration_str, info_status_str},
 };
+use crate::utils::monotonic::Instant;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Tabled)]
 pub struct Info {
@@ -87,7 +88,7 @@ impl Info {
             Status::Created | Status::Finished | Status::Crashed => {
                 tracing::info!(pid, "{:?} -> {:?}", self.status, Status::Running);
                 self.pid = Some(pid);
-                self.start_time = Some(std::time::Instant::now());
+                self.start_time = Some(Instant::now());
                 self.restarts += 1;
                 self.status = Status::Running;
                 self.end_time = None;
@@ -110,7 +111,7 @@ impl Info {
                 tracing::info!("{:?} -> {:?}", self.status, Status::Finished);
                 self.pid = None;
                 self.status = Status::Finished;
-                self.end_time = Some(std::time::Instant::now());
+                self.end_time = Some(Instant::now());
             }
             Status::Finished => {}
             _ => tracing::warn!(
@@ -126,7 +127,7 @@ impl Info {
             Status::Running => {
                 tracing::info!("{:?} -> {:?}", self.status, Status::Stopped);
                 self.status = Status::Stopped;
-                self.end_time = Some(std::time::Instant::now());
+                self.end_time = Some(Instant::now());
             }
             Status::Stopped => {}
             _ => tracing::warn!(
@@ -144,7 +145,7 @@ impl Info {
                 self.pid = None;
                 self.status = Status::Crashed;
                 self.crashed += 1;
-                self.end_time = Some(std::time::Instant::now());
+                self.end_time = Some(Instant::now());
             }
             Status::Crashed => {}
             _ => tracing::warn!(
@@ -158,7 +159,7 @@ impl Info {
     pub fn uptime(&self) -> Option<Duration> {
         if let Some(end_time) = self.end_time {
             self.start_time
-                .map(|start_time| end_time.duration_since(start_time))
+                .map(|start_time| end_time.saturating_duration_since(start_time))
         } else {
             match self.status {
                 Status::Running | Status::Stopped => {

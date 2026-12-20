@@ -23,9 +23,10 @@
 
 #![allow(dead_code)]
 
+use crate::utils::monotonic::Instant;
 use std::{
     sync::RwLock,
-    time::{Duration, Instant, SystemTime},
+    time::{Duration, SystemTime},
 };
 
 use humantime_serde;
@@ -74,9 +75,9 @@ impl RefTimePoint {
         let converted_instant = from_systime(&new_ref.systime);
 
         let drift = if converted_instant >= new_ref.instant {
-            converted_instant.duration_since(new_ref.instant)
+            converted_instant.saturating_duration_since(new_ref.instant)
         } else {
-            new_ref.instant.duration_since(converted_instant)
+            new_ref.instant.saturating_duration_since(converted_instant)
         };
         if drift >= max_drift.unwrap_or(MAX_DRIFT) {
             tracing::warn!(
@@ -99,10 +100,10 @@ pub fn from_systime(systime: &SystemTime) -> Instant {
             .systime
             .duration_since(*systime)
             .unwrap_or(Duration::ZERO);
-        tp.instant.checked_sub(duration).unwrap()
+        tp.instant - duration
     } else {
         let duration = systime.duration_since(tp.systime).unwrap_or(Duration::ZERO);
-        tp.instant.checked_add(duration).unwrap()
+        tp.instant + duration
     }
 }
 
@@ -110,10 +111,10 @@ pub fn from_systime(systime: &SystemTime) -> Instant {
 pub fn to_systime(instant: &Instant) -> SystemTime {
     let tp = RefTimePoint::get();
     if &tp.instant >= instant {
-        let duration = tp.instant.duration_since(*instant);
+        let duration = tp.instant.saturating_duration_since(*instant);
         tp.systime.checked_sub(duration).unwrap()
     } else {
-        let duration = instant.duration_since(tp.instant);
+        let duration = instant.saturating_duration_since(tp.instant);
         tp.systime.checked_add(duration).unwrap()
     }
 }

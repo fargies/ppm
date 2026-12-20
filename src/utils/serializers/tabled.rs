@@ -22,13 +22,13 @@
  */
 
 use colored::Colorize;
-use std::time::{Duration, Instant, SystemTime};
+use std::time::{Duration, SystemTime};
 
 use chrono::{DateTime, Local, SecondsFormat};
 use humantime::format_duration;
 
 use super::instant::to_systime;
-use crate::utils::IS_OUT_COLORED;
+use crate::utils::{IS_OUT_COLORED, monotonic::Instant};
 
 /// formating utility for tabled
 ///

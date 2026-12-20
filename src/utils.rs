@@ -59,6 +59,8 @@ pub mod pre_json;
 pub mod option_box;
 pub use option_box::OptionBoxTrait;
 
+pub mod monotonic;
+
 #[cfg(test)]
 pub mod test_utils;
 #[cfg(test)]

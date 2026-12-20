@@ -26,7 +26,7 @@ use std::{
     collections::BinaryHeap,
     ops::DerefMut,
     sync::{Mutex, MutexGuard},
-    time::{Duration, Instant},
+    time::Duration,
 };
 
 use chrono::{DateTime, DurationRound, Local, TimeDelta};
@@ -34,7 +34,10 @@ use serde::{Deserialize, Serialize};
 
 use crate::{
     service::{Service, ServiceId},
-    utils::serializers::{self, instant::from_systime},
+    utils::{
+        monotonic::Instant,
+        serializers::{self, instant::from_systime},
+    },
 };
 
 #[derive(Default, Debug)]
@@ -283,7 +286,7 @@ impl Iterator for SchedulerIterator<'_> {
 mod tests {
     use super::*;
     use anyhow::{Result, anyhow};
-    use std::time::{Duration, Instant};
+    use std::time::Duration;
 
     #[test]
     fn scheduler() -> Result<()> {
@@ -331,11 +334,13 @@ mod tests {
         sched.refresh();
 
         match sched.iter().next() {
-            Some(scheduled @ SchedulerEvent::ServiceSchedule {
-                id,
-                instant,
-                date_time,
-            }) => {
+            Some(
+                scheduled @ SchedulerEvent::ServiceSchedule {
+                    id,
+                    instant,
+                    date_time,
+                },
+            ) => {
                 assert_eq!(id, 0);
                 assert_eq!(date_time, timestamp);
                 assert_ne!(&instant, event.instant());
