@@ -121,3 +121,6 @@ size_optim = []
 inherits = "dev"
 opt-level = 1
 debug = true
+
+[profile.docker]
+inherits = "release"
