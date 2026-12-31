@@ -1,5 +1,40 @@
 # Installation
 
+PPM is distributed as prebuilt release archives. Choose the distribution that matches your intended usage.
+
+## Choosing a Distribution
+
+Two distributions are available:
+
+### PPM (CLI only)
+
+If you only need the command-line interface, download PPM from the [PPM releases](https://github.com/fargies/ppm/releases).
+
+This distribution contains the PPM command-line application and is suitable for installations where all administration is performed through the terminal.
+
+### PPM with Web Interface
+
+If you want to manage your PPM instance through a web browser, download the distribution from the [PPM Web releases](https://github.com/fargies/ppm-web/releases).
+
+This distribution includes both applications:
+
+- **PPM:** The core application responsible for process supervision and management.
+- **PPM Web:** The optional browser-based interface providing server status, process management and live logs.
+
+Both applications are included in the same release archive. There is no need to download or install them separately.
+
+The web interface is optional and can be enabled through the PPM configuration. It supports on-demand startup and automatic shutdown when idle, so it does not need to run permanently.
+
+**Which distribution should I choose?**
+
+| Requirement | Distribution |
+|---|---|
+| Command-line administration only | [PPM releases](https://github.com/fargies/ppm/releases) |
+| Browser-based administration | [PPM Web releases](https://github.com/fargies/ppm-web/releases) |
+| Browser access with automatic startup and shutdown | [PPM Web releases](https://github.com/fargies/ppm-web/releases) |
+
+Once downloaded, follow the installation instructions below for your operating system.
+
 ## In a Dockerfile
 
 To ship PPM in a container, here's an example installation in a [Dockerfile](https://docs.docker.com/reference/dockerfile/)

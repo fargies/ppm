@@ -102,3 +102,7 @@ rspress-doc a > img[alt="GitHub Sponsors"] {
 .rspress-home-feature-detail {
   text-align: center;
 }
+
+body {
+    overflow-x: hidden;
+}

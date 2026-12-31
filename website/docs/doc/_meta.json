@@ -7,5 +7,6 @@
   "network_listening",
   "log_rotate",
   "server_traces",
-  "changelog"
+  "changelog",
+  "web_interface"
 ]

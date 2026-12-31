@@ -63,4 +63,9 @@ features:
     details: Designed to run seamlessly in Docker and Podman environments.
     icon: <i class="bi bi-boxes feature-logo text-4xl"></i>
     link: /quick_start/installation
+
+  - title: Web Interface
+    details: On-demand web interface, with OTP, logging and more...
+    icon: <i class="bi bi-globe2 feature-logo text-4xl"></i>
+    link: /doc/web_interface
 ---
